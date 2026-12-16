@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<lc:LibraryCompiler xmlns:lc="urn:abb-robotics-robotstudio-librarycompiler"
+                    xmlns="urn:abb-robotics-robotstudio-graphiccomponent"
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                    xsi:schemaLocation="urn:abb-robotics-robotstudio-librarycompiler file:///C:\Program%20Files%20(x86)\ABB\SDK\RobotStudio%202025%20SDK\LibraryCompilerSchema.xsd
+                                        urn:abb-robotics-robotstudio-graphiccomponent file:///C:\Program%20Files%20(x86)\ABB\SDK\RobotStudio%202025%20SDK\GraphicComponentSchema.xsd">
+  <lc:Library fileName="..\SecondScreen.rslib">
+    <lc:DocumentProperties>
+      <lc:Author>immer</lc:Author>
+      <lc:Image source="SecondScreen.png"/>
+    </lc:DocumentProperties>
+    <!--
+      The Flexpendant scene: a hand-held FlexPendant screen for VR / mixed reality.
+      Origin = screen centre, Z = screen up. The front (picture, red emergency stop) faces +Y, so
+      seen from the front, -X is to the right and +X to the left. The orange handle is on the left.
+      The picture, the white wings, the red button and the black enabling bar are drawn by the
+      code-behind.
+    -->
+    <SmartComponent name="SecondScreen" icon="SecondScreen.png"
+                    codeBehind="SecondScreen.CodeBehind,SecondScreen.dll"
+                    perInstanceCodeBehind="true"
+                    canBeSimulated="false">
+      <Properties>
+        <DynamicProperty name="Enabled" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="WindowTitle" valueType="System.String" value="FlexPendant"/>
+        <DynamicProperty name="InputMode" valueType="System.String" value="Touch">
+          <Attribute key="AllowedValues" value="Touch;Mouse"/>
+        </DynamicProperty>
+        <DynamicProperty name="RefreshRate" valueType="System.Int32" value="15">
+          <Attribute key="MinValue" value="1"/>
+          <Attribute key="MaxValue" value="60"/>
+        </DynamicProperty>
+        <DynamicProperty name="KeepWindowOnTop" valueType="System.Boolean" value="false"/>
+        <DynamicProperty name="CropTitleBar" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="ShowCursor" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="PointerRange" valueType="System.Double" value="3">
+          <Attribute key="Quantity" value="Length"/>
+          <Attribute key="MinValue" value="0.1"/>
+        </DynamicProperty>
+        <DynamicProperty name="HoldTilt" valueType="System.Double" value="0">
+          <Attribute key="Quantity" value="Angle"/>
+        </DynamicProperty>
+        <DynamicProperty name="Status" valueType="System.String" value="" readOnly="true"/>
+      </Properties>
+      <GraphicComponents>
+        <Part name="Bezel" lengthUnit="mm">
+          <Bodies>
+            <SolidBox t="-240,-7,-155" size="480,14,310" color="38,38,42"/>
+          </Bodies>
+        </Part>
+        <Part name="Handle" lengthUnit="mm">
+          <Bodies>
+            <SolidCylinder t="316,0,-110" radius="12" height="220" color="255,120,0"/>
+          </Bodies>
+        </Part>
+      </GraphicComponents>
+      <Assets>
+        <Asset source="SecondScreen.dll"/>
+      </Assets>
+    </SmartComponent>
+  </lc:Library>
+</lc:LibraryCompiler>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6C1F3C3E-5B8A-4F7E-9A51-0F6F2B7D4E11}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SecondScreen</RootNamespace>
+    <AssemblyName>SecondScreen</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>7.3</LangVersion>
+    <RsSdk>$(MSBuildProgramFiles32)\ABB\SDK\RobotStudio 2025 SDK</RsSdk>
+    <RsBin>$(MSBuildProgramFiles32)\ABB\RobotStudio 2025\Bin</RsBin>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+    <StartAction>Program</StartAction>
+    <StartProgram>$(RsBin)\RobotStudio.exe</StartProgram>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ABB.Robotics.Math">
+      <HintPath>$(RsSdk)\ABB.Robotics.Math.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ABB.Robotics.RobotStudio">
+      <HintPath>$(RsSdk)\ABB.Robotics.RobotStudio.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ABB.Robotics.RobotStudio.Stations">
+      <HintPath>$(RsSdk)\ABB.Robotics.RobotStudio.Stations.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ABB.Robotics.RobotStudio.Controllers">
+      <HintPath>$(RsSdk)\ABB.Robotics.RobotStudio.Controllers.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- RobotStudio's own virtual controller panel (emergency stop, enabling device). Loaded by RobotStudio. -->
+    <Reference Include="RobotStudio.Services.RobApi">
+      <HintPath>$(RsBin)\RobotStudio.Services.RobApi.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CodeBehind.cs" />
+    <Compile Include="InputInjector.cs" />
+    <Compile Include="NativeMethods.cs" />
+    <Compile Include="PendantGuard.cs" />
+    <Compile Include="PendantSafety.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ScreenRuntime.cs" />
+    <Compile Include="VrInteraction.cs" />
+    <Compile Include="WindowCapture.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SecondScreen.xml" />
+    <None Include="SecondScreen.en.xml" />
+    <None Include="SecondScreen.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- Pack the code-behind and geometry into Components\SecondScreen.rslib -->
+  <Target Name="BuildLibrary" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProjectDir)" />
+    <Exec Command="&quot;$(RsBin)\LibraryCompiler.exe&quot; &quot;$(ProjectDir)SecondScreen.xml&quot;" WorkingDirectory="$(ProjectDir)" />
+  </Target>
+</Project>

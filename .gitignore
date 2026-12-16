@@ -1,0 +1,24 @@
+# Only the Flexpendant scene, its screenshots and the station are kept in git.
+# Everything else in this RobotStudio project folder stays local (video, photos, PDFs,
+# the virtual controller, build output and the local backup copies).
+
+/*
+!/.gitignore
+!/README.md
+!/Station/
+!/Components/
+
+/Components/*
+!/Components/SecondScreen/
+!/Components/SecondScreen.rslib
+!/Components/FlexPendant_Second_Scene1.png
+!/Components/FlexPendant_Second_Scene2.png
+
+/Components/SecondScreen/bin/
+/Components/SecondScreen/obj/
+/Components/SecondScreen/previous_version_*/
+/Components/SecondScreen/*.dll
+
+*.pdf
+*.mp4
+*.rsautosave
